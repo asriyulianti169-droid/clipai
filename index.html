@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipAI</title>
+
+<style>
+body{
+  font-family:Arial,sans-serif;
+  background:#111827;
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+}
+.container{
+  max-width:600px;
+  margin:auto;
+}
+h1{
+  font-size:40px;
+  margin-bottom:10px;
+}
+p{
+  color:#cbd5e1;
+}
+.box{
+  background:#1f2937;
+  padding:25px;
+  border-radius:15px;
+  margin-top:25px;
+}
+input{
+  width:100%;
+  margin:15px 0;
+}
+button{
+  background:#2563eb;
+  color:white;
+  border:0;
+  padding:14px 25px;
+  border-radius:10px;
+  font-size:16px;
+}
+button:disabled{
+  opacity:.5;
+}
+#status{
+  margin-top:20px;
+  color:#93c5fd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎬 ClipAI</h1>
+
+<p>Ubah video panjang menjadi klip pendek dengan mudah.</p>
+
+<div class="box">
+
+<h2>Upload Video</h2>
+
+<input type="file" id="video" accept="video/*">
+
+<br>
+
+<button id="clipBtn" disabled>
+Mulai Buat Klip
+</button>
+
+<div id="status"></div>
+
+</div>
+
+</div>
+
+<script>
+const video = document.getElementById("video");
+const button = document.getElementById("clipBtn");
+const status = document.getElementById("status");
+
+video.addEventListener("change", function(){
+  if(video.files.length > 0){
+    button.disabled = false;
+    status.textContent = "Video siap diproses.";
+  }
+});
+
+button.addEventListener("click", function(){
+  status.textContent = "⏳ Video sedang diproses...";
+});
+</script>
+
+</body>
+</html>
