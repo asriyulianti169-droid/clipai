@@ -2,98 +2,69 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClipAI</title>
-
 <style>
-body{
-  font-family:Arial,sans-serif;
-  background:#111827;
-  color:white;
-  text-align:center;
-  padding:30px 15px;
-}
-.container{
-  max-width:600px;
-  margin:auto;
-}
-h1{
-  font-size:40px;
-  margin-bottom:10px;
-}
-p{
-  color:#cbd5e1;
-}
-.box{
-  background:#1f2937;
-  padding:25px;
-  border-radius:15px;
-  margin-top:25px;
-}
-input{
-  width:100%;
-  margin:15px 0;
-}
-button{
-  background:#2563eb;
-  color:white;
-  border:0;
-  padding:14px 25px;
-  border-radius:10px;
-  font-size:16px;
-}
-button:disabled{
-  opacity:.5;
-}
-#status{
-  margin-top:20px;
-  color:#93c5fd;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#0b1020;color:#fff}
+main{max-width:800px;margin:auto;padding:30px 18px}
+h1{font-size:38px;margin-bottom:8px}
+p{color:#aab4cc}
+.card{background:#151d33;padding:20px;border-radius:16px;margin-top:20px}
+label{display:block;margin:16px 0 8px;font-weight:bold}
+textarea,input{width:100%;padding:13px;border-radius:10px;border:1px solid #33415c;background:#0d1426;color:white}
+button{margin-top:18px;padding:13px 20px;border:0;border-radius:10px;background:#2563eb;color:white;font-weight:bold}
+#video{margin-top:10px}
+.status{margin-top:15px;color:#7dd3fc}
 </style>
 </head>
 
 <body>
-
-<div class="container">
-
+<main>
 <h1>🎬 ClipAI</h1>
+<p>AI Clipper untuk membuat video profesional sesuai aturan campaign.</p>
 
-<p>Ubah video panjang menjadi klip pendek dengan mudah.</p>
+<div class="card">
+<label>Upload Video</label>
+<input id="video" type="file" accept="video/*">
 
-<div class="box">
+<label>Aturan Campaign</label>
+<textarea id="campaign" rows="5"
+placeholder="Masukkan aturan campaign di sini..."></textarea>
 
-<h2>Upload Video</h2>
+<label>Perintah Editing</label>
+<textarea id="command" rows="4"
+placeholder="Contoh: Cari bagian paling menarik dan edit secara profesional."></textarea>
 
-<input type="file" id="video" accept="video/*">
+<button onclick="processVideo()">Analisis Video</button>
 
-<br>
-
-<button id="clipBtn" disabled>
-Mulai Buat Klip
-</button>
-
-<div id="status"></div>
-
+<div id="status" class="status"></div>
 </div>
 
+<div class="card">
+<h2>Standar Output</h2>
+<p>✓ 720p / 1080p</p>
+<p>✓ Format 9:16</p>
+<p>✓ Subtitle profesional</p>
+<p>✓ Mengikuti aturan campaign</p>
+<p>✓ Tanpa watermark ClipAI</p>
 </div>
+</main>
 
 <script>
-const video = document.getElementById("video");
-const button = document.getElementById("clipBtn");
-const status = document.getElementById("status");
+function processVideo(){
+ const video=document.getElementById("video").files[0];
+ const campaign=document.getElementById("campaign").value;
+ const command=document.getElementById("command").value;
+ const status=document.getElementById("status");
 
-video.addEventListener("change", function(){
-  if(video.files.length > 0){
-    button.disabled = false;
-    status.textContent = "Video siap diproses.";
-  }
-});
+ if(!video){
+   status.textContent="⚠️ Silakan upload video terlebih dahulu.";
+   return;
+ }
 
-button.addEventListener("click", function(){
-  status.textContent = "⏳ Video sedang diproses...";
-});
+ status.textContent="✅ Video diterima. Aturan campaign dan perintah editing siap diproses.";
+}
 </script>
-
 </body>
 </html>
